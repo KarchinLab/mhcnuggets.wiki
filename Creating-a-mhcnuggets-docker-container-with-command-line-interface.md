@@ -2,11 +2,7 @@
 
 `git clone https://github.com/KarchinLab/mhcnuggets`
 
-2. Change directories into the repository:
-
-`cd mhcnuggets/`
-
-3. Create file called `Dockerfile`, and contents of the file should be:
+2. Create file called `Dockerfile`, and contents of the file should be:
 ```
 FROM python:3
 
@@ -14,15 +10,21 @@ RUN pip install numpy scipy scikit-learn pandas tensorflow keras
 
 COPY mhcnuggets mhcnuggets
 
+WORKDIR mhcnuggets
+
+RUN python3 setup.py sdist bdist_wheel
+
+RUN pip install dist/mhcnuggets-2.3.2.tar.gz
+
+WORKDIR /mhcnuggets/mhcnuggets
+
 CMD tail -f /dev/null
 ```
-4. Run the following command from within the same directory as the `Dockerfile` to build the docker image:
+3. Run the following command from within the same directory as the `Dockerfile` to build the docker image:
 
 `sudo docker build -t mhcnuggets .`
 
-5. Once complete, create a directory on your workstation outside of the repository.
-
-6. Inside this new directory, create a file called `docker-compose.yml`, with the following contents:
+4. Create a file called `docker-compose.yml`, with the following contents:
 ```
 version: '3'
 services: 
@@ -33,20 +35,21 @@ services:
     - ./mount:/mhcnuggets/mount
     
 ```
-7. In the same directory that `docker-compose.yml` resides in, create another directory called "mount"
+5. In the same directory that `docker-compose.yml` resides in, create another directory called "mount"
 
-8. While still in the same directory that `docker-compose.yml` resides in, run the following command to start the docker container:
+6. While still in the same directory that `docker-compose.yml` resides in, run the following command to start the docker container:
 
 `sudo docker-compose up -d`
 
-9. Copy any files that you want mhcnuggets to have access to into the `mount` directory you created in step 7, then run the following command in order to get into the docker containers command line:
+7. OPTIONALLY: If desired, copy any files that you want mhcnuggets to have access to into the `mount` directory you created in step 5. For example, if you want to use your peptides file, copy it into the `mount` directory, the peptides_path would be /mhcnuggets/mount/<filename>
 
-`sudo docker exec -it mhcnuggets bash`
+8. Now run the following command to run python (with mhcnuggets installed) from the docker container:
 
-10. Once you are in the command line, the files you copied into `mount` will show up in the following path inside the container, and vice versa:
+`sudo docker exec -it mhcnuggets python`
 
-`/home/mount`
+8. You can now run your predict and train modules. For example paste the following into the prompt and hit enter (may need to hit enter a few times for the last line to be executed):
+```
+from mhcnuggets.src.predict import predict
 
-11. You can type the following command from inside the container to get into the python shell and start running the train and predict modules:
-
-`python`
+predict(class_='I', peptides_path='data/test/test_peptides.peps', mhc='HLA-A02:01')
+```
