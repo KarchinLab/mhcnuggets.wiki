@@ -35,7 +35,7 @@ services:
     - ./mount:/mhcnuggets/mount
     
 ```
-5. In the same directory that `docker-compose.yml` resides in, create another directory called "mount"
+5. In the same directory that `docker-compose.yml` resides in, create another directory called `mount`
 
 6. While still in the same directory that `docker-compose.yml` resides in, run the following command to start the docker container:
 
