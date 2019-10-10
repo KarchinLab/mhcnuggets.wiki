@@ -47,7 +47,7 @@ services:
 
 `sudo docker exec -it mhcnuggets python`
 
-8. You can now run your predict and train modules. For example paste the following into the prompt and hit enter (may need to hit enter a few times for the last line to be executed):
+8. You can now run your predict and train modules. For example, paste the following into the prompt and hit enter (may need to hit enter a few times for the last line to be executed):
 ```
 from mhcnuggets.src.predict import predict
 
