@@ -1,4 +1,4 @@
-1. Clone the repository to your workstation, if not done so already:
+1. Create a new and empty directory on your workstation, and change into that directory. From inside of the empty directory clone the repository to your workstation:
 
 `git clone https://github.com/KarchinLab/mhcnuggets`
 
