@@ -2,11 +2,7 @@
 
 `git clone https://github.com/KarchinLab/mhcnuggets`
 
-2. Change directories into the repository:
-
-`cd mhcnuggets/`
-
-3. Create file called `Dockerfile`, and contents of the file should be:
+2. Create file called `Dockerfile`, and contents of the file should be:
 ```
 FROM python:3
 
@@ -14,22 +10,28 @@ RUN pip install numpy scipy scikit-learn pandas tensorflow keras jupyter
 
 COPY mhcnuggets mhcnuggets
 
+WORKDIR mhcnuggets
+
+RUN python3 setup.py sdist bdist_wheel
+
+RUN pip install dist/mhcnuggets-2.3.2.tar.gz
+
+WORKDIR /mhcnuggets/mhcnuggets
+
 CMD jupyter notebook --ip=0.0.0.0 --port=8888 --allow-root
 ```
 
-4. Run the following command from within the same directory as the `Dockerfile` to build the docker image:
+3. Run the following command from within the same directory as the `Dockerfile` to build the docker image:
 
 `sudo docker build -t mhcnuggets_jupyter .`
 
-5. Once complete, create a directory on your workstation outside of the repository.
-
-6. Inside this new directory, create a file called `docker-compose.yml`, with the following contents:
+4. Create a file called `docker-compose.yml`, with the following contents:
 ```
 version: '3'
 services: 
   mhcnuggets:
     image: mhcnuggets_jupyter
-    container_name: mhcnuggets
+    container_name: mhcnuggets_jupyter
     ports:
         - "8888:8888"
 ```
@@ -43,3 +45,10 @@ services:
 `http://127.0.0.1:8888/?token=examplecharacters`
 
 9. Copy the link seen in your logs (with the unique token included) and enter it into your browser. You should now see Jupyter notebook with mhcnuggets already installed. You are now able to upload files, and run predict and train modules.
+
+For example, from the Jupyter Notebook home screen, you can click "New" > "Python 3", enter the following code and click "Run":
+```
+from mhcnuggets.src.predict import predict
+
+predict(class_='I', peptides_path='data/test/test_peptides.peps', mhc='HLA-A02:01')
+```
