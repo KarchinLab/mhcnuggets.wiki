@@ -36,15 +36,15 @@ services:
         - "8888:8888"
 ```
 
-7. While still in the same directory that `docker-compose.yml` resides in, run the following command to start the docker container:
+5. While still in the same directory that `docker-compose.yml` resides in, run the following command to start the docker container:
 
 `sudo docker-compose up`
 
-8. After a minute or so, you should see log files outputting to your terminal, there will be a link with a unique token in the logs similar to this:
+6. After a minute or so, you should see log files outputting to your terminal, there will be a link with a unique token in the logs similar to this:
 
 `http://127.0.0.1:8888/?token=examplecharacters`
 
-9. Copy the link seen in your logs (with the unique token included) and enter it into your browser. You should now see Jupyter notebook with mhcnuggets already installed. You are now able to upload files, and run predict and train modules.
+7. Copy the link seen in your logs (with the unique token included) and enter it into your browser. You should now see Jupyter notebook with mhcnuggets already installed. You are now able to upload files, and run predict and train modules.
 
 For example, from the Jupyter Notebook home screen, you can click "New" > "Python 3", enter the following code and click "Run":
 ```
