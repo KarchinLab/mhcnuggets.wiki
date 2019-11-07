@@ -6,8 +6,6 @@
 ```
 FROM python:3
 
-RUN pip install numpy scipy scikit-learn pandas tensorflow keras
-
 COPY mhcnuggets mhcnuggets
 
 WORKDIR mhcnuggets
