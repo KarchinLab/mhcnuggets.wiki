@@ -2,7 +2,7 @@ The MHCnuggets batch container allows the a docker container to spin up, run the
 
 1. Create a new and empty directory on your workstation, and change into that directory. From inside of the empty directory clone the repository to your workstation (currently it's a specific git branch):
 
-`git clone --single-branch --branch batch-container https://github.com/KarchinLab/mhcnuggets`
+`git clone https://github.com/KarchinLab/mhcnuggets`
 
 2. Change directories to the mhcnuggets directory that was just cloned:
 
