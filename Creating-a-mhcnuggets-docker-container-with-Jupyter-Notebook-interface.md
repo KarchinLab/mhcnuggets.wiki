@@ -6,8 +6,6 @@
 ```
 FROM python:3
 
-RUN pip install numpy scipy scikit-learn pandas tensorflow keras jupyter
-
 COPY mhcnuggets mhcnuggets
 
 WORKDIR mhcnuggets
@@ -15,6 +13,8 @@ WORKDIR mhcnuggets
 RUN python3 setup.py sdist bdist_wheel
 
 RUN pip install dist/mhcnuggets-2.3.2.tar.gz
+
+RUN pip install jupyter
 
 WORKDIR /mhcnuggets/mhcnuggets
 
